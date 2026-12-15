@@ -235,7 +235,7 @@ class Response:
         # We only set the content_type to the one passed to the constructor or
         # the default content type if there is none that exists AND there was
         # no headerlist passed. If a headerlist was provided then most likely
-        # the ommission of the Content-Type is on purpose and we shouldn't try
+        # the omission of the Content-Type is on purpose and we shouldn't try
         # to be smart about it.
         #
         # Also allow creation of a empty Response with just the status set to a
@@ -272,7 +272,7 @@ class Response:
                 new_charset = self.default_charset
 
             # Optimize for the default_content_type as shipped by
-            # WebOb, becuase we know that 'text/html' has a charset,
+            # WebOb, because we know that 'text/html' has a charset,
             # otherwise add a charset if the content_type has a charset.
             #
             # Even if the user supplied charset explicitly, we do not add
@@ -922,7 +922,7 @@ class Response:
                 new_charset = self.default_charset
 
             # Optimize for the default_content_type as shipped by
-            # WebOb, becuase we know that 'text/html' has a charset,
+            # WebOb, because we know that 'text/html' has a charset,
             # otherwise add a charset if the content_type has a charset.
             #
             # We add the default charset if the content-type is "texty".

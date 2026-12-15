@@ -403,7 +403,7 @@ class HTTPRedirection(WSGIHTTPException):
 
     This is an abstract base class for 3xx redirection.  It indicates
     that further action needs to be taken by the user agent in order
-    to fulfill the request.  It does not necessarly signal an error
+    to fulfill the request.  It does not necessarily signal an error
     condition.
     """
 
@@ -1071,7 +1071,7 @@ class HTTPFailedDependency(HTTPClientError):
     title = "Failed Dependency"
     explanation = (
         "The method could not be performed because the requested "
-        "action dependended on another action and that action failed"
+        "action depended on another action and that action failed"
     )
 
 
