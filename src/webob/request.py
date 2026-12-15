@@ -1585,7 +1585,7 @@ def environ_add_POST(env, data, content_type=None):
     elif content_type.startswith("application/x-www-form-urlencoded"):
         if has_files:
             raise ValueError(
-                "Submiting files is not allowed for" " content type `%s`" % content_type
+                "Submitting files is not allowed for" " content type `%s`" % content_type
             )
 
         if not isinstance(data, bytes):

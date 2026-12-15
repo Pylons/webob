@@ -91,7 +91,7 @@ def _list_1_or_more__compiled_re(element_re):
 
 class AcceptOffer(namedtuple("AcceptOffer", ["type", "subtype", "params"])):
     """
-    A pre-parsed offer tuple represeting a value in the format
+    A pre-parsed offer tuple representing a value in the format
     ``type/subtype;param0=value0;param1=value1``.
 
     :ivar type: The media type's root category.
@@ -986,7 +986,7 @@ class AcceptValidHeader(Accept):
                 acceptable_offers_n_quality_factors[offer] = (
                     range_qvalue,  # qvalue of matched range
                     offer_index,
-                    specificity,  # specifity of matched range
+                    specificity,  # specificity of matched range
                 )
 
         acceptable_offers_n_quality_factors = [
