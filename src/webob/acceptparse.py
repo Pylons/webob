@@ -4523,7 +4523,7 @@ class AcceptLanguageValidHeader(AcceptLanguage):
             5. zh
             6. (default)
 
-        :param language_tags: (``iterable``) language tags
+        :param language_tags: (``Sequence``) language tags
 
         :param default_range: (optional, ``None`` or ``str``)
 
