@@ -65,6 +65,13 @@ Feature
   See https://github.com/Pylons/webob/pull/376 and
   https://github.com/Pylons/webob/pull/379
 
+Bug Fixes
+~~~~~~~~~
+
+- ``webob.datetime_utils.serialize_date`` now converts timezone-aware
+  datetimes to UTC before serializing them as GMT, instead of dropping
+  their UTC offset. See https://github.com/Pylons/webob/issues/510
+
 Compatibility
 ~~~~~~~~~~~~~
 

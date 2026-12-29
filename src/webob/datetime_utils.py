@@ -102,7 +102,12 @@ def serialize_date(dt):
         # the delta is added to must be UTC too.
         dt = _now() + dt
 
-    if isinstance(dt, (datetime, date)):
+    if isinstance(dt, datetime):
+        # ``utctimetuple`` converts timezone-aware datetimes to UTC (and
+        # treats naive ones as UTC); ``timetuple`` would drop the offset
+        # before the result is labelled GMT below.
+        dt = dt.utctimetuple()
+    elif isinstance(dt, date):
         dt = dt.timetuple()
 
     if isinstance(dt, (tuple, time.struct_time)):

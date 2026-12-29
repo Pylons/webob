@@ -76,6 +76,27 @@ def test_serialize_date():
         datetime_utils.serialize_date(None)
 
 
+def test_serialize_date_timezone_aware():
+    # 12:00 at UTC+05:00 is 07:00 GMT; the offset must not be dropped.
+    aware = datetime.datetime(
+        2025,
+        1,
+        1,
+        12,
+        0,
+        0,
+        tzinfo=datetime.timezone(datetime.timedelta(hours=5)),
+    )
+    assert datetime_utils.serialize_date(aware) == "Wed, 01 Jan 2025 07:00:00 GMT"
+    # Naive datetimes and plain dates keep being treated as GMT.
+    naive = datetime.datetime(2025, 1, 1, 12, 0, 0)
+    assert datetime_utils.serialize_date(naive) == "Wed, 01 Jan 2025 12:00:00 GMT"
+    assert (
+        datetime_utils.serialize_date(datetime.date(2025, 1, 1))
+        == "Wed, 01 Jan 2025 00:00:00 GMT"
+    )
+
+
 @pytest.mark.skipif(
     not hasattr(time, "tzset"),
     reason="time.tzset() (setting the process timezone) is not available",
