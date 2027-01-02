@@ -1,4 +1,4 @@
-import warnings
+import pytest
 
 from webob import cookies
 
@@ -12,13 +12,7 @@ def teardown_module(module):
 
 
 def test_invalid_cookie_space():
-    with warnings.catch_warnings(record=True) as w:
-        # Cause all warnings to always be triggered.
-        warnings.simplefilter("always")
-
-        # Trigger a warning.
+    with pytest.warns(RuntimeWarning, match="ValueError") as record:
         cookies._value_quote(b"hello world")
 
-        assert len(w) == 1
-        assert issubclass(w[-1].category, RuntimeWarning) is True
-        assert "ValueError" in str(w[-1].message)
+    assert len(record) == 1

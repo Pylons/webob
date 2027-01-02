@@ -1,5 +1,4 @@
 import re
-import warnings
 
 import pytest
 
@@ -5777,11 +5776,10 @@ class TestAcceptLanguageProperty:
 
 @pytest.mark.filterwarnings(IGNORE_MIMEACCEPT)
 def test_MIMEAccept_init_warns():
-    with warnings.catch_warnings(record=True) as warning:
-        warnings.simplefilter("always")
+    with pytest.warns(DeprecationWarning) as record:
         MIMEAccept("image/jpg")
 
-    assert len(warning) == 1
+    assert len(record) == 1
 
 
 @pytest.mark.filterwarnings(IGNORE_MIMEACCEPT)
