@@ -202,21 +202,13 @@ def test_unicode_cookies_error_raised():
 
 
 def test_unicode_cookies_warning_issued():
-    import warnings
-
     cookies._should_raise = False
 
-    with warnings.catch_warnings(record=True) as w:
-        # Cause all warnings to always be triggered.
-        warnings.simplefilter("always")
-        # Trigger a warning.
-
+    with pytest.warns(RuntimeWarning, match="ValueError") as record:
         res = Response()
         res.set_cookie("x", text_(b"\\N{BLACK SQUARE}", "unicode_escape"))
 
-        assert len(w) == 1
-        assert issubclass(w[-1].category, RuntimeWarning) is True
-        assert "ValueError" in str(w[-1].message)
+    assert len(record) == 1
 
     cookies._should_raise = True
 

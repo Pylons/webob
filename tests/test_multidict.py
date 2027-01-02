@@ -247,8 +247,6 @@ class TestMultiDict(BaseDictTests):
     klass = multidict.MultiDict
 
     def test_update_behavior_warning(self):
-        import warnings
-
         class Foo(dict):
             def __len__(self):
                 return 0
@@ -256,9 +254,9 @@ class TestMultiDict(BaseDictTests):
         foo = Foo()
         foo["a"] = 1
         d = self._get_instance()
-        with warnings.catch_warnings(record=True) as w:
+        with pytest.warns(UserWarning) as record:
             d.update(foo)
-        assert len(w) == 1
+        assert len(record) == 1
 
     def test_repr_with_password(self):
         d = self._get_instance(password="pwd")
