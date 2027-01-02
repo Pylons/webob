@@ -158,6 +158,7 @@ class TestSendRequest:
         iterable = inst(environ, start_response)
         assert inst.start_response_called
         assert list(iterable)[0].startswith(b"504")
+        assert conn_factory.closed
 
     def test___call___with_socket_error_neg2(self):
         environ = self._makeEnviron()
@@ -172,6 +173,7 @@ class TestSendRequest:
         iterable = inst(environ, start_response)
         assert inst.start_response_called
         assert list(iterable)[0].startswith(b"502")
+        assert conn_factory.closed
 
     def test___call___with_socket_error_ENODATA(self):
         import errno
@@ -191,6 +193,7 @@ class TestSendRequest:
         iterable = inst(environ, start_response)
         assert inst.start_response_called
         assert list(iterable)[0].startswith(b"502")
+        assert conn_factory.closed
 
     def test___call___with_socket_error_unknown(self):
         environ = self._makeEnviron()
@@ -203,6 +206,7 @@ class TestSendRequest:
             inst.start_response_called = True
 
         pytest.raises(socket.error, inst, environ, start_response)
+        assert conn_factory.closed
 
     def test___call___nolength(self):
         environ = self._makeEnviron()

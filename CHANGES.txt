@@ -44,6 +44,13 @@ Security Fix
 
   See https://github.com/Pylons/webob/security/advisories/GHSA-6hx8-3wjj-gr8g
 
+Bugfix
+~~~~~~
+
+- ``webob.client.SendRequest`` now closes its connection when the request times
+  out or fails with a socket error, instead of leaving the socket open. See
+  https://github.com/Pylons/webob/issues/514
+
 Feature
 ~~~~~~~
 

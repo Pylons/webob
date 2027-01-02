@@ -106,10 +106,13 @@ class SendRequest:
             conn.request(environ["REQUEST_METHOD"], path, body, headers)
             res = conn.getresponse()
         except socket.timeout:
+            conn.close()
             resp = exc.HTTPGatewayTimeout()
 
             return resp(environ, start_response)
         except (OSError, socket.gaierror) as e:
+            conn.close()
+
             if (isinstance(e, socket.error) and e.args[0] == -2) or (
                 isinstance(e, socket.gaierror) and e.args[0] == 8
             ):
