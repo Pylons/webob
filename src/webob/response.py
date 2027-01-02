@@ -1170,8 +1170,30 @@ class Response:
 
     def _cache_control__get(self):
         """
-        Get/set/modify the Cache-Control header (`HTTP spec section 14.9
-        <http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9>`_).
+        Get, set, or modify the ``Cache-Control`` header.
+
+        Reading this attribute returns a
+        :class:`~webob.cachecontrol.CacheControl` object whose attributes
+        mirror the header's directives, and modifying that object updates
+        the header::
+
+            >>> res.cache_control.max_age = 360
+            >>> res.cache_control.no_transform = True
+            >>> res.headers["Cache-Control"]
+            'max-age=360, no-transform'
+
+        Assigning a string, or a dictionary of directives, replaces the
+        header entirely::
+
+            >>> res.cache_control = "no-cache, must-revalidate"
+            >>> res.cache_control.must_revalidate
+            True
+
+        See `RFC 9111 section 5.2
+        <https://www.rfc-editor.org/rfc/rfc9111#section-5.2>`_ for the
+        meaning of the individual directives. To set an expiration time
+        together with the related ``Expires`` and ``Last-Modified``
+        headers, use :meth:`cache_expires` instead.
         """
         value = self.headers.get("cache-control", "")
 
@@ -1236,9 +1258,29 @@ class Response:
 
     def _cache_expires(self, seconds=0, **kw):
         """
-        Set expiration on this request.  This sets the response to
-        expire in the given seconds, and any other attributes are used
-        for ``cache_control`` (e.g., ``private=True``).
+        Set the expiration time of this response.
+
+        This is a convenience method wrapping :attr:`cache_control`: it
+        sets the ``max-age`` directive to ``seconds`` (an integer number
+        of seconds, or a :class:`~datetime.timedelta`), sets the
+        ``Expires`` header accordingly, and clears any ``Pragma`` header.
+        Any additional keyword arguments are set as attributes of
+        :attr:`cache_control`, for example ``private=True``::
+
+            >>> res.cache_expires(3600, private=True)
+            >>> res.headers["Cache-Control"]
+            'max-age=3600, private'
+
+        Calling it with ``seconds=0`` (the default), or assigning
+        ``res.cache_expires = 0``, instead makes the response expire
+        immediately: it sets the ``no-store``, ``no-cache``, and
+        ``must-revalidate`` directives, ``max-age=0``, an ``Expires``
+        header in the past, and ``Pragma: no-cache``.
+
+        Note that a positive ``seconds`` value first clears any
+        ``Cache-Control`` directives set earlier, so set additional
+        directives either as keyword arguments here or afterwards via
+        :attr:`cache_control`, not before calling this method.
         """
 
         if seconds is True:
